@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://3-south.github.io/yearbound/sitemap.xml
