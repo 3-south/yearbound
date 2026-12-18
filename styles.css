@@ -158,7 +158,7 @@ body.pro .wm { display: none; }
 .ht .hn { width: 1.45in; text-align: left; font-size: 9pt; padding: 0 4pt; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ht td { height: .56in; text-align: center; border-bottom: 1px solid #DDE2E8; }
 .ht tbody tr:nth-child(odd) { background: var(--ts); }
-.ht td i { display: inline-block; width: .12in; height: .12in; border: 1px solid var(--tm); border-radius: 2pt; opacity: .55; }
+.ht td i { display: inline-block; width: .12in; height: .12in; border: 1px solid color-mix(in srgb, var(--tm) 55%, transparent); border-radius: 2pt; }
 
 .wk { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, 1fr); gap: .14in; }
 .wd { border: 1px solid #C9CFD8; border-radius: 6pt; padding: .08in .12in; display: flex; flex-direction: column; }
