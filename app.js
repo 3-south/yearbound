@@ -23,6 +23,10 @@
     setTimeout(() => toast('Payment received. Your full planner is unlocked. Print as often as you like.'), 300);
   }
 
+  // Links from the guide pages can preset these two options.
+  if (/^[01]$/.test(params.get('week') || '')) state.week = params.get('week');
+  if (/^(letter|a4)$/.test(params.get('size') || '')) state.size = params.get('size');
+
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } }
   function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
