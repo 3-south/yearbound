@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yearbound: personalized printable 2027 planner</title>
+<meta name="description" content="Make a printable 2027 planner with your name, goals and habits in about a minute. Monthly calendars, habit trackers, weekly pages. Letter or A4, Sunday or Monday start. Print at home or save as PDF.">
+<meta property="og:title" content="Yearbound: your 2027 planner, made for you">
+<meta property="og:description" content="Personalized printable 2027 planner: your name, goals and habits on every page. Print at home or save as PDF.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231C2541'/><text x='16' y='22' font-size='15' text-anchor='middle' fill='%23F2A541' font-family='Georgia'>27</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style id="pagesize">@page{size:letter;margin:0}</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="./">Yearbound</a>
+  <a class="btn btn-sm" href="#make">Make my planner</a>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>Your 2027 planner, made for you in a minute.</h1>
+      <p class="lede">Your name on the cover, your goals up front, your habits in every monthly tracker. Pick a week start, paper size and colour, then print at home or save a PDF.</p>
+      <div class="cta">
+        <a class="btn" href="#make">Start designing, free</a>
+        <span class="note">Full planner $9, once. No account. No subscription.</span>
+      </div>
+    </div>
+    <div class="hero-stack" id="heroStack" aria-hidden="true"></div>
+  </section>
+
+  <section class="inside" aria-labelledby="inside-h">
+    <h2 id="inside-h">What you get</h2>
+    <ul class="inside-list">
+      <li><b>Cover</b> with your name and a line of your own</li>
+      <li><b>2027 at a glance</b> on one page</li>
+      <li><b>Goals page</b> with your goals, why they matter and a first step</li>
+      <li><b>12 monthly calendars</b> with room to write</li>
+      <li><b>12 habit trackers</b> already filled with your habits</li>
+      <li><b>53 weekly pages</b>, one for every week of 2027</li>
+      <li><b>Dot-grid notes</b></li>
+    </ul>
+  </section>
+
+  <section class="builder" id="make" aria-labelledby="make-h">
+    <form id="form" class="controls" onsubmit="return false">
+      <h2 id="make-h">Design your planner</h2>
+      <label>Cover title <input name="name" maxlength="40" placeholder="Sam's 2027"></label>
+      <label>Cover line <span class="opt">(optional)</span> <input name="subtitle" maxlength="60" placeholder="Small steps, every day"></label>
+      <div class="row">
+        <label>Week starts on
+          <select name="week"><option value="1">Monday</option><option value="0">Sunday</option></select></label>
+        <label>Paper
+          <select name="size"><option value="letter">US Letter</option><option value="a4">A4</option></select></label>
+      </div>
+      <fieldset class="themes"><legend>Colour</legend>
+        <label class="sw" style="--c:#1C2541"><input type="radio" name="theme" value="navy"><span>Navy</span></label>
+        <label class="sw" style="--c:#3E6B57"><input type="radio" name="theme" value="sage"><span>Sage</span></label>
+        <label class="sw" style="--c:#9C4A5B"><input type="radio" name="theme" value="rose"><span>Rose</span></label>
+        <label class="sw" style="--c:#A65E12"><input type="radio" name="theme" value="amber"><span>Amber</span></label>
+        <label class="sw" style="--c:#2B2B2B"><input type="radio" name="theme" value="mono"><span>Ink</span></label>
+      </fieldset>
+      <label>Goals <span class="opt">(one per line, up to 6; blank lines stay writable)</span>
+        <textarea name="goals" rows="4" placeholder="Run a half marathon&#10;Save $5,000&#10;Learn to cook 20 meals"></textarea></label>
+      <label>Habits to track <span class="opt">(one per line, up to 10)</span>
+        <textarea name="habits" rows="4"></textarea></label>
+      <label class="check"><input type="checkbox" name="weekly"> Include 53 weekly pages</label>
+    </form>
+
+    <div class="preview-col">
+      <div class="bar">
+        <p id="count" class="count" aria-live="polite"></p>
+        <div class="bar-btns">
+          <a class="btn buy" data-buy href="#">Get the full planner, $9</a>
+          <button class="btn ghost" type="button" data-print><span class="free-only">Print free sample</span><span class="pro-only">Print / save PDF</span></button>
+        </div>
+        <p class="tip">Printing tip: in the print window choose <b>Save as PDF</b> or your printer, set margins to <b>None</b> and turn on <b>Background graphics</b>.</p>
+      </div>
+      <div id="preview" class="preview"></div>
+    </div>
+  </section>
+
+  <section class="pricing" aria-labelledby="price-h">
+    <h2 id="price-h">Free to try. $9 for the whole year.</h2>
+    <div class="plans">
+      <div class="plan">
+        <h3>Sample</h3><p class="price">Free</p>
+        <ul><li>Design and preview every page</li><li>Print the cover, year overview and January</li><li>Small watermark on each page</li></ul>
+      </div>
+      <div class="plan main">
+        <h3>Full planner</h3><p class="price">$9 <small>one time</small></p>
+        <ul><li>Every page: goals, 12 months, 12 habit trackers, 53 weeks, notes</li><li>No watermark</li><li>Change anything and reprint as often as you like</li></ul>
+        <a class="btn" data-buy href="#">Get the full planner</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">Questions</h2>
+    <details><summary>How do I get a PDF?</summary><p>Press Print and choose "Save as PDF" as the printer. Set margins to None and turn on background graphics so the colours come through.</p></details>
+    <details><summary>Do I need an account?</summary><p>No. Your choices are saved in this browser only. Nothing you type is uploaded.</p></details>
+    <details><summary>What happens after I pay?</summary><p>Stripe takes the payment and sends you straight back here with the full planner unlocked in this browser. Edit and reprint whenever you want. If you switch devices, reply to your Stripe receipt and we'll help.</p></details>
+    <details><summary>Can I get a refund?</summary><p>Yes. If it doesn't work for you, reply to your receipt within 14 days for a full refund.</p></details>
+    <details><summary>Which paper sizes?</summary><p>US Letter (8.5 × 11 in) and A4. Pages are designed for home printers and fit standard binders, disc-bound and spiral binding.</p></details>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Yearbound · Printable planners · Payments handled securely by Stripe</p>
+</footer>
+
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="cal.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
