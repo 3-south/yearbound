@@ -32,6 +32,14 @@
     return weeks;
   }
 
-  const api = { MONTHS, DOW, dim, dow, weekdayNames, monthGrid, yearWeeks };
+  // Paydays in year y, grouped by month (12 arrays of day numbers). `iso` is any one payday; step is 7 or 14 days.
+  function payMonths(y, iso, step) {
+    const [a, b, c] = iso.split('-').map(Number), DAY = 864e5, start = Date.UTC(y, 0, 1), end = Date.UTC(y, 11, 31);
+    const off = Math.round((Date.UTC(a, b - 1, c) - start) / DAY), out = Array.from({ length: 12 }, () => []);
+    for (let t = start + ((off % step + step) % step) * DAY; t <= end; t += step * DAY) { const d = new Date(t); out[d.getUTCMonth()].push(d.getUTCDate()); }
+    return out;
+  }
+
+  const api = { MONTHS, DOW, dim, dow, weekdayNames, monthGrid, yearWeeks, payMonths };
   if (typeof module !== 'undefined') module.exports = api; else root.Cal = api;
 })(this);
